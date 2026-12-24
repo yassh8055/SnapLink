@@ -45,7 +45,7 @@ const Navbar = () => {
             <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
                 <Link to="/" className="flex items-center gap-2.5">
                     <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#315c45] text-lg text-white">↗</span>
-                    <span className="text-lg font-bold tracking-tight text-[#20251f]">snip.link</span>
+                    <span className="text-lg font-bold tracking-tight text-[#20251f]">snap.link</span>
                 </Link>
 
                 <nav aria-label="Main navigation" className="hidden items-center gap-1 rounded-2xl border border-[#e8e5dc] bg-white/75 p-1 md:flex">
