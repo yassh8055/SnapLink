@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { getUserAllUrls } from '../api/user.api'
+import { apiBaseUrl } from '../utils/axiosInstance'
 
 const UserUrl = () => {
     const [copiedId, setCopiedId] = useState(null)
@@ -58,12 +59,12 @@ const UserUrl = () => {
                                 Short URL
                             </p>
                             <a
-                                href={`http://localhost:5000/${url.short_url}`}
+                                href={`${apiBaseUrl}/${url.short_url}`}
                                 target="_blank"
                                 rel="noreferrer"
                                 className="mt-1 block break-all text-sm font-semibold text-[#315c45] underline decoration-[#adc4a6] underline-offset-4"
                             >
-                                {`http://localhost:5000/${url.short_url}`}
+                                {`${apiBaseUrl}/${url.short_url}`}
                             </a>
 
                             <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-[#71806e]">
