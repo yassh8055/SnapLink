@@ -10,6 +10,8 @@ const UrlForm = () => {
     const [shortUrl, setShortUrl] = useState('')
     const [copied, setCopied] = useState(false)
     const [copyError, setCopyError] = useState('')
+    const [isLoading, setIsLoading] = useState(false)
+    const [error, setError] = useState('')
     const isAuthenticated = useSelector((state) => state.auth.isAuthenticated)
 
     async function copyLink() {
@@ -25,9 +27,25 @@ const UrlForm = () => {
 
 
     const handleSubmit = async () => {
-        const data = await createShortUrl(url,customSlug);
-        await queryClient.invalidateQueries({ queryKey: ["userUrls"] })
-        setShortUrl(data)
+        if (isLoading) return
+
+        setIsLoading(true)
+        setError('')
+        setShortUrl('')
+
+        try {
+            const data = await createShortUrl(url, customSlug)
+            await queryClient.invalidateQueries({ queryKey: ['userUrls'] })
+            setShortUrl(data)
+        } catch (submitError) {
+            setError(
+                submitError instanceof Error
+                    ? submitError.message
+                    : 'Unable to shorten this link.'
+            )
+        } finally {
+            setIsLoading(false)
+        }
     }
 
     return (
@@ -42,6 +60,7 @@ const UrlForm = () => {
 
             <div className="flex flex-col gap-3 sm:flex-row">
                 <input
+                    disabled={isLoading}
                     id="url"
                     type="url"
                     value={url}
@@ -63,9 +82,11 @@ const UrlForm = () => {
                 <button
                     type="button"
                     onClick={handleSubmit}
+                    disabled={isLoading}
+                    aria-busy={isLoading}
                     className="rounded-xl bg-[#315c45] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#244a36]"
                 >
-                    Shorten link <span aria-hidden="true">→</span>
+                    {isLoading ? 'Shortening…' : <>Shorten link <span aria-hidden="true">→</span></>}
                 </button>
             </div>
 

@@ -5,7 +5,12 @@ import { homePageRoute } from './homepage.js'
 import { dashboardRoute } from './dashboard.js'
 
 export const rootRoute = createRootRoute({
-    component: App
+    component: App,
+    pendingComponent: () => (
+        <div role="status" className="min-h-screen grid place-items-center">
+            Checking authentication…
+        </div>
+    ),
 })
 
 export const routeTree = rootRoute.addChildren([

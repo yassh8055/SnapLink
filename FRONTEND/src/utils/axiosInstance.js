@@ -44,9 +44,11 @@ axiosInstance.interceptors.response.use(
       error.response?.data?.error ||
       error.message;
 
-    console.error("API Error:", message);
-    console.error("Original error message:", originalMessage);
-    console.error("Original error:", error);
+    if (!error.config?.silent) {
+      console.error("API Error:", message);
+      console.error("Original error message:", originalMessage);
+      console.error("Original error:", error);
+    }
 
     const handledError = new Error(message);
     handledError.originalError = error;

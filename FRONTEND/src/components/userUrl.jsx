@@ -8,6 +8,8 @@ const UserUrl = () => {
     const { data, isLoading, error } = useQuery({
         queryKey: ['userUrls'],
         queryFn: getUserAllUrls,
+        retry: (failureCount, queryError) =>
+            queryError.status !== 401 && failureCount < 3,
     })
     const urls = data?.urls ?? data ?? []
 

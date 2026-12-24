@@ -16,7 +16,7 @@ export const logoutUser = async () => {
 }
 
 export const getCurrentUser = async () => {
-    const { data } = await axiosInstance.get("/api/auth/me")
+    const { data } = await axiosInstance.get("/api/auth/me", { silent: true })
     return data;
 }
 

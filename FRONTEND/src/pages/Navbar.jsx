@@ -16,10 +16,14 @@ const Navbar = () => {
     const navigate = useNavigate()
     const [isMenuOpen, setIsMenuOpen] = useState(false)
     const [logoutError, setLogoutError] = useState('')
+    const [isLoggingOut, setIsLoggingOut] = useState(false)
 
     const closeMenu = () => setIsMenuOpen(false)
 
     const handleLogout = async () => {
+        if (isLoggingOut) return
+
+        setIsLoggingOut(true)
         setLogoutError('')
 
         try {
@@ -31,6 +35,8 @@ const Navbar = () => {
             setLogoutError(
                 error instanceof Error ? error.message : 'Unable to log out. Please try again.'
             )
+        } finally {
+            setIsLoggingOut(false)
         }
     }
 
@@ -61,11 +67,12 @@ const Navbar = () => {
                 {isAuthenticated && (
                     <div className="hidden md:block">
                         <button
+                            disabled={isLoggingOut}
                             type="button"
                             onClick={handleLogout}
                             className="inline-flex items-center gap-2 rounded-xl bg-[#315c45] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#244a36] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#315c45]"
                         >
-                            Logout
+                            {isLoggingOut ? 'Logging out…' : 'Logout'}
                         </button>
                     </div>
                 )}
@@ -109,11 +116,12 @@ const Navbar = () => {
 
                     {isAuthenticated && (
                         <button
+                            disabled={isLoggingOut}
                             type="button"
                             onClick={handleLogout}
                             className="mt-1 inline-flex items-center justify-center gap-2 rounded-xl bg-[#315c45] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#244a36]"
                         >
-                            Logout
+                            {isLoggingOut ? 'Logging out…' : 'Logout'}
                         </button>
                     )}
 

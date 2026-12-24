@@ -15,7 +15,9 @@ export const checkAuth = async ({ context }) => {
         if (!isAuthenticated) return false;
         return true;
     } catch (err) {
-        console.error("Error checking authentication:", err)
+        if (err.status !== 401) {
+            console.error("Error checking authentication:", err)
+        }
         return redirect({ to: "/auth" })
     }
 }
